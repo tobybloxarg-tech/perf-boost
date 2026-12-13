@@ -1,13 +1,14 @@
 {
-          "geode": "6.1.0",
+            "geode": "6.1.0",
   "gd": {"win": "2.2091", "android": "2.2091", "mac": "2.2091", "ios": "2.2091"},
   "id": "tobi.perfboost",
   "name": "Perf Boost",
-  "version": "v1.4.0",
+  "version": "v1.5.0",
   "developer": "Tobi",
-  "description": "Skip particle rendering and optionally show a lightweight in-game FPS counter.",
+  "description": "Skip particle rendering, optionally hide decorations during gameplay, and show a configurable FPS counter.",
   "settings": {
     "disable-particles": {"type": "bool", "name": "Disable particle rendering", "default": false},
+    "hide-decorations": {"type": "bool", "name": "Hide decorations (gameplay only)", "description": "Skip drawing decoration GameObjects during gameplay; objects and gameplay logic remain active.", "default": false},
     "show-fps": {"type": "bool", "name": "Show FPS counter", "description": "Display a lightweight FPS counter during gameplay.", "default": false},
     "fps-position": {"type": "string", "name": "FPS counter position", "description": "Choose a corner for the gameplay FPS counter.", "default": "top-left", "options": [
       {"name": "Top left", "value": "top-left"},
