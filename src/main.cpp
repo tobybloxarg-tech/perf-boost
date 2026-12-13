@@ -13,6 +13,7 @@ static bool opt(char const* id) {
     return mod->getSettingValue<bool>("ultra-mode") || mod->getSettingValue<bool>(id);
 }
 
+// Particles: only skipped when "no-particles" (or ultra mode) is on.
 class $modify(PerfParticles, CCParticleSystem) {
     void update(float dt) {
         if (opt("no-particles")) return;
@@ -29,9 +30,12 @@ class $modify(PerfMenu, MenuLayer) {
 };
 
 // Decorations are loaded normally (so the level never crashes), they are only kept invisible.
+// Particle objects are NOT touched here: they only depend on the particles setting.
 class $modify(PerfObject, GameObject) {
     void setVisible(bool visible) {
-        if (visible && m_objectType == GameObjectType::Decoration && opt("hide-decorations")) {
+        if (visible && opt("hide-decorations") &&
+            m_objectType == GameObjectType::Decoration &&
+            !typeinfo_cast<ParticleGameObject*>(this)) {
             visible = false;
         }
         GameObject::setVisible(visible);
