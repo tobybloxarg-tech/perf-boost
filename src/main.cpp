@@ -1,7 +1,7 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/CCParticleSystem.hpp>
 #include <Geode/modify/MenuLayer.hpp>
-#include <Geode/modify/PlayLayer.hpp>
+#include <Geode/modify/GameObject.hpp>
 
 using namespace geode::prelude;
 
@@ -20,12 +20,13 @@ class $modify(PerfMenu, MenuLayer) {
     }
 };
 
-class $modify(PerfPlay, PlayLayer) {
-    void addObject(GameObject* obj) {
-        if (Mod::get()->getSettingValue<bool>("hide-decorations") &&
-            obj && obj->m_objectType == GameObjectType::Decoration) {
-            return;
+// Decorations are loaded normally (so the level never crashes), they are only kept invisible.
+class $modify(PerfObject, GameObject) {
+    void setVisible(bool visible) {
+        if (visible && m_objectType == GameObjectType::Decoration &&
+            Mod::get()->getSettingValue<bool>("hide-decorations")) {
+            visible = false;
         }
-        PlayLayer::addObject(obj);
+        GameObject::setVisible(visible);
     }
 };
