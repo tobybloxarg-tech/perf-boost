@@ -37,7 +37,7 @@ class $modify(PerfObject, GameObject) {
         GameObject::setVisible(visible);
     }
 
-    void addGlow(gd::string frame) {
+    void addGlow(std::string frame) {
         if (opt("no-glow")) return;
         GameObject::addGlow(frame);
     }
